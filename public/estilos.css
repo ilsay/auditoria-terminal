@@ -1,0 +1,67 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #080e0c;
+  color: #e8f4ec;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+.contenedor { max-width: 1040px; margin: auto; padding: 1.5rem; }
+.cabecera, .titulo-linea { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.cabecera { margin-bottom: 1.5rem; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
+h2 { font-size: 1.5rem; margin-bottom: .75rem; }
+h3 { font-size: 1rem; }
+.etiqueta { color: #85dba3; font-size: .75rem; letter-spacing: .12em; font-weight: 700; margin-bottom: .35rem; }
+.marcadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.marcadores div { border: 1px solid #335347; background: #101c17; border-radius: .6rem; padding: .8rem 1rem; }
+.marcadores span { display: block; color: #c1d6c9; font-size: .85rem; }
+.marcadores strong { display: block; font-size: 1.35rem; color: #a7f3bf; }
+.mensaje { min-height: 1.5rem; margin: 1rem 0; color: #ffd692; white-space: pre-wrap; }
+.panel { background: #122019; border: 1px solid #335347; border-radius: .75rem; padding: 1.5rem; }
+.panel-estrecho { max-width: 640px; }
+.panel-terminal { padding-bottom: 1rem; }
+form { display: grid; gap: .75rem; }
+label { font-weight: 650; }
+input, textarea, button { font: inherit; }
+input[type="text"], textarea { width: 100%; color: #f0fff4; background: #07110c; border: 1px solid #587b68; border-radius: .35rem; padding: .7rem; }
+textarea { min-height: 7rem; resize: vertical; }
+button { cursor: pointer; border: 1px solid #8ce2a8; border-radius: .4rem; background: #a7f3bf; color: #092012; padding: .65rem 1rem; font-weight: 700; width: fit-content; }
+button.secundario { background: transparent; color: #d3f8dc; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+a { color: #a7f3bf; }
+:focus-visible { outline: 3px solid #ffd478; outline-offset: 3px; }
+.acciones { display: flex; gap: .6rem; flex-wrap: wrap; }
+.alcance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.alcance div { background: #09140e; padding: 1rem; border-radius: .4rem; }
+.alcance ul { margin-bottom: 0; padding-left: 1.25rem; overflow-wrap: anywhere; }
+.cuenta-acceso { background: #09140e; border: 1px solid #335347; border-radius: .4rem; padding: 1rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.cuenta-acceso p { margin: 0; }
+.casilla { display: flex; align-items: flex-start; gap: .6rem; font-weight: 400; }
+.casilla input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
+.texto-con-saltos { white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal { background: #000; border: 1px solid #3b8f5a; border-radius: .5rem; color: #a6ffba; padding: 1rem; font-family: ui-monospace, Consolas, monospace; }
+.salida { min-height: 15rem; max-height: 45vh; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.salida p { margin: 0 0 .65rem; }
+.linea-comando { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; border-top: 1px solid #28583a; padding-top: .75rem; }
+.linea-comando label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.linea-comando input { flex: 1 1 12rem; min-width: 0; font-family: inherit; background: #000; color: #b6ffc6; }
+.prompt { overflow-wrap: anywhere; }
+.ayuda { color: #c3d8c9; font-size: .9rem; margin: .5rem 0; }
+.campo { display: grid; gap: .25rem; }
+.campo .ayuda { margin: 0; }
+.contador { color: #c3d8c9; text-align: right; font-size: .85rem; }
+.aviso { border-left: 3px solid #a7f3bf; padding-left: .75rem; }
+footer { color: #c3d8c9; margin-top: 2rem; font-size: .9rem; }
+[hidden] { display: none !important; }
+@media (max-width: 480px) {
+  .contenedor { padding: 1rem; }
+  .panel { padding: 1rem; }
+  .marcadores { gap: .4rem; }
+  .marcadores div { padding: .6rem .4rem; }
+  .marcadores span { font-size: .75rem; }
+  .alcance { grid-template-columns: 1fr; }
+  .linea-comando input { flex-basis: 100%; }
+}

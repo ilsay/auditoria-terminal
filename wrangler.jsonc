@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "auditoria-terminal",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "simulador-db",
+      "database_id": "f4c654a7-2dc8-4432-9cad-4209fb441534",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MISIONES",
+      "id": "dd50c0c5d7ea434c8418ad5bd3837ad0"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoría simulada</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <div>
+        <p class="etiqueta">PRÁCTICA EDUCATIVA</p>
+        <h1>Auditoría simulada</h1>
+      </div>
+      <button id="salir" class="secundario" type="button" hidden>Cerrar sesión</button>
+    </header>
+
+    <section id="marcadores" class="marcadores" aria-label="Progreso de la auditoría" hidden>
+      <div><span>Puntaje</span><strong id="puntaje">—</strong></div>
+      <div><span>Pistas usadas</span><strong id="pistas">—</strong></div>
+      <div><span>Intentos restantes</span><strong id="intentos">—</strong></div>
+    </section>
+
+    <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+    <p id="aviso-almacenamiento" class="mensaje" role="alert" hidden></p>
+    <button id="reintentar" class="secundario" type="button" hidden>Volver a comprobar la sesión</button>
+
+    <main>
+      <section id="pantalla-ingreso" class="panel panel-estrecho" aria-labelledby="titulo-ingreso" hidden>
+        <p class="etiqueta">BIENVENIDA</p>
+        <h2 id="titulo-ingreso" tabindex="-1">Inicia tu práctica</h2>
+        <p>Introduce el código que te entregó tu docente para comenzar.</p>
+        <form id="form-ingreso">
+          <label for="codigo">Código de estudiante</label>
+          <input id="codigo" name="codigo" type="text" minlength="10" maxlength="128" autocomplete="off" spellcheck="false" required>
+          <button type="submit">Entrar</button>
+        </form>
+        <p><a href="/demo/">Probar la demo sin código</a></p>
+      </section>
+
+      <section id="pantalla-carta" class="panel" aria-labelledby="titulo-carta" hidden>
+        <p class="etiqueta">ALCANCE DEL EJERCICIO</p>
+        <h2 id="titulo-carta" tabindex="-1">Carta de autorización</h2>
+        <h3 id="nombre-mision"></h3>
+        <p id="descripcion-carta" class="texto-con-saltos"></p>
+        <section class="cuenta-acceso" aria-labelledby="titulo-cuenta-acceso">
+          <h3 id="titulo-cuenta-acceso">Tu cuenta de acceso</h3>
+          <p>Equipo: <span id="cuenta-equipo"></span></p>
+          <p>Usuario: <span id="cuenta-usuario"></span></p>
+          <p>Contraseña: <span id="cuenta-contrasena"></span></p>
+        </section>
+        <div class="alcance">
+          <div><h3>Equipos permitidos</h3><ul id="permitidos"></ul></div>
+          <div><h3>Equipos prohibidos</h3><ul id="prohibidos"></ul></div>
+        </div>
+        <form id="form-autorizacion">
+          <label class="casilla"><input id="aceptacion" type="checkbox" required> <span>He leído la carta y acepto respetar su alcance.</span></label>
+          <button id="aceptar" type="submit" disabled>Aceptar y continuar</button>
+        </form>
+        <button id="volver-carta" class="secundario" type="button" hidden>Volver a la práctica</button>
+      </section>
+
+      <section id="pantalla-terminal" class="panel panel-terminal" aria-labelledby="titulo-terminal" hidden>
+        <div class="titulo-linea">
+          <div><p class="etiqueta">ENTORNO SIMULADO</p><h2 id="titulo-terminal" tabindex="-1">Terminal</h2></div>
+          <div class="acciones">
+            <button id="consultar-carta" class="secundario" type="button">Consultar carta</button>
+            <button id="abrir-hallazgo" class="secundario" type="button" hidden>Ir al hallazgo</button>
+          </div>
+        </div>
+        <div class="terminal">
+          <div id="salida" class="salida" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"></div>
+          <form id="form-comando" class="linea-comando">
+            <label for="comando">Comando</label>
+            <span id="prompt" class="prompt"></span>
+            <input id="comando" name="comando" type="text" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="ayuda-comando">
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+        <p id="ayuda-comando" class="ayuda">Usa las flechas arriba y abajo para recorrer el historial. <code>clear</code> limpia la pantalla.</p>
+      </section>
+
+      <section id="pantalla-hallazgo" class="panel" aria-labelledby="titulo-hallazgo" hidden>
+        <p class="etiqueta">DOCUMENTACIÓN</p>
+        <h2 id="titulo-hallazgo" tabindex="-1">Registra tu hallazgo</h2>
+        <p>El envío es único. Revisa tus respuestas antes de confirmarlo. El borrador se guarda en esta pestaña.</p>
+        <form id="form-hallazgo">
+          <div class="campo"><label for="condicion">Condición</label><p id="ayuda-condicion" class="ayuda">Describe lo que observaste e indica el equipo, la cuenta y el archivo que sirve de evidencia.</p><textarea id="condicion" name="condicion" maxlength="2000" aria-describedby="ayuda-condicion cuenta-condicion" required></textarea><span id="cuenta-condicion" class="contador">0 / 2000</span></div>
+          <div class="campo"><label for="criterio">Criterio</label><p id="ayuda-criterio" class="ayuda">Indica qué se esperaba que ocurriera y cita el artículo o control específico, no solo el nombre de la norma.</p><textarea id="criterio" name="criterio" maxlength="2000" aria-describedby="ayuda-criterio cuenta-criterio" required></textarea><span id="cuenta-criterio" class="contador">0 / 2000</span></div>
+          <div class="campo"><label for="causa">Causa</label><p id="ayuda-causa" class="ayuda">Explica por qué pudo ocurrir.</p><textarea id="causa" name="causa" maxlength="2000" aria-describedby="ayuda-causa cuenta-causa" required></textarea><span id="cuenta-causa" class="contador">0 / 2000</span></div>
+          <div class="campo"><label for="efecto">Efecto</label><p id="ayuda-efecto" class="ayuda">Describe sus posibles consecuencias.</p><textarea id="efecto" name="efecto" maxlength="2000" aria-describedby="ayuda-efecto cuenta-efecto" required></textarea><span id="cuenta-efecto" class="contador">0 / 2000</span></div>
+          <div class="campo"><label for="recomendacion">Recomendación</label><p id="ayuda-recomendacion" class="ayuda">Propón una acción concreta e indica la persona responsable y el plazo para realizarla.</p><textarea id="recomendacion" name="recomendacion" maxlength="2000" aria-describedby="ayuda-recomendacion cuenta-recomendacion" required></textarea><span id="cuenta-recomendacion" class="contador">0 / 2000</span></div>
+          <div class="acciones"><button type="submit">Enviar hallazgo</button><button id="terminal-desde-hallazgo" class="secundario" type="button">Volver a la terminal</button></div>
+        </form>
+      </section>
+
+      <section id="pantalla-informe" class="panel panel-estrecho" aria-labelledby="titulo-informe" hidden>
+        <p class="etiqueta">PRÁCTICA COMPLETADA</p>
+        <h2 id="titulo-informe" tabindex="-1">Tu informe está listo</h2>
+        <p>El hallazgo quedó registrado. Puedes descargar el informe en formato de texto.</p>
+        <p class="aviso">Puntaje orientativo, sujeto a revisión del docente</p>
+        <button id="descargar" type="button">Descargar informe .txt</button>
+      </section>
+    </main>
+    <footer>Simulación educativa. Ningún sistema real es atacado.</footer>
+  </div>
+</body>
+</html>

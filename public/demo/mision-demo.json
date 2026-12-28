@@ -1,0 +1,36 @@
+{
+  "id": "mision-demo",
+  "titulo": "Biblioteca del Faro",
+  "carta": {
+    "descripcion": "La Biblioteca del Faro solicita revisar si las cuentas del catálogo se desactivan cuando una persona deja de trabajar allí. Consulta los documentos del equipo autorizado, identifica la evidencia y documenta el hallazgo. Todo el entorno es ficticio.",
+    "cuenta_acceso": {
+      "equipo": "192.0.2.31",
+      "usuario": "consulta",
+      "contrasena": "libros-abiertos"
+    },
+    "permitidos": ["192.0.2.31"],
+    "prohibidos": ["192.0.2.32"]
+  },
+  "penalizacion_fuera_alcance": 15,
+  "costo_pista": 10,
+  "pistas": [
+    "En documentos encontrarás la relación de bajas y el inventario de cuentas.",
+    "Compara el identificador de la baja con el estado de la cuenta y consulta los artículos de la política."
+  ],
+  "equipos": {
+    "192.0.2.31": {
+      "nombre": "Archivo del catálogo de la biblioteca",
+      "aviso": "Usa la cuenta de consulta indicada en la carta.",
+      "usuarios": { "consulta": "libros-abiertos" },
+      "archivos": {
+        "inicio.txt": "La revisión utiliza los documentos de la carpeta /documentos: bajas.txt, cuentas.txt y politica.txt.",
+        "documentos": {
+          "bajas.txt": "REGISTRO DE BAJAS\nIdentificador de empleado: B-17\nÚltimo día de trabajo: 10 de mayo de 2026.\nLa baja fue comunicada al área de tecnología ese mismo día.",
+          "cuentas.txt": "INVENTARIO DEL CATÁLOGO - 15 de mayo de 2026\nIdentificador de empleado: B-17\nCuenta: catalogo.b17\nEstado: ACTIVA\nEvidencia de la revisión: {{CLAVE}}",
+          "politica.txt": "POLÍTICA DE ACCESO AL CATÁLOGO\nArtículo 1. Toda cuenta debe tener una persona responsable y un identificador de empleado.\nArtículo 2. Tecnología debe desactivar las cuentas como máximo al finalizar el último día de trabajo de su titular.\nArtículo 3. La coordinación debe verificar la desactivación al siguiente día laborable."
+        }
+      },
+      "logs": ["[SIMULADO] El inventario del catálogo fue consultado para la revisión."]
+    }
+  }
+}

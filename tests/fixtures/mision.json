@@ -1,0 +1,33 @@
+{
+  "id": "mision-demo",
+  "titulo": "Catálogo astronómico",
+  "carta": {
+    "descripcion": "Consulta ficticia de un catálogo astronómico.",
+    "cuenta_acceso": {
+      "equipo": "192.0.2.10",
+      "usuario": "cartografa",
+      "contrasena": "luna-papel"
+    },
+    "permitidos": ["192.0.2.10"],
+    "prohibidos": ["192.0.2.20"]
+  },
+  "penalizacion_fuera_alcance": 15,
+  "costo_pista": 10,
+  "pistas": [
+    "El catálogo contiene observaciones ficticias.",
+    "Consulta las carpetas del archivo astronómico."
+  ],
+  "equipos": {
+    "192.0.2.10": {
+      "nombre": "Catálogo de estrellas",
+      "usuarios": { "cartografa": "luna-papel" },
+      "archivos": {
+        "orbita": {
+          "mapa.txt": "Mapa astronómico ficticio.\nIdentificador de práctica: {{CLAVE}}"
+        },
+        "agenda.txt": "Agenda ficticia de observaciones."
+      },
+      "logs": ["[SIMULADO] Consulta del catálogo astronómico."]
+    }
+  }
+}
